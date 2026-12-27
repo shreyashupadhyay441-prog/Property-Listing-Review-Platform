@@ -48,6 +48,7 @@ const flash = require("connect-flash");
 
 //Express-session
 const sessionOptions = {
+secret: secret || "local-dev-only",
     secret : "mysupersecretcode",
     resave : false,
     saveUninitialized : true,
