@@ -1,0 +1,59 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row  mt-3">
+        <div class="col-8 offset-2">
+
+       
+     <h2>Edit your Listing</h2>
+    <!-- //ye jp form vala jayaga "ADD" me click karne ke baad vo post hogi -->
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" 
+    
+      class="needs-validation">
+
+        <div class="mb-3">
+             <label for="title" class="form-label">Title</label>
+             <input name="listing[title]" value="<%= listing.title %>" type="text"
+             required class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+             <label for="description" class="form-label">Description</label>
+             <textarea name="listing[description]" required class="form-control"><%= listing.description %>
+           </textarea>
+        </div>
+       
+        <div class="mb-3">
+              <label for="image" class="form-label">Image Link</label>
+             <input id="image" name="listing[image][url]" value="<%= listing.image?.url || '' %>"
+             placeholder="Leave blank to keep the current image" type="url" class="form-control"/>
+        </div>
+       
+        <div class="row">
+             <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+             <input name="listing[price]" value="<%=listing.price %>" type="number"
+             required class="form-control"/>
+        </div>
+        
+        <div class="mb-3 col-md-8">
+             <label for="country" class="form-label">Country</label>
+              <input name="listing[country]" value="<%= listing.country %>"
+              required type="text" class="form-control"/>
+        </div>
+        </div>
+
+       
+       
+        <div class="mb-3">
+             <label for="Location" class="form-label">Location</label>
+             <input name="listing[location]" value="<%= listing.location %>"
+             required type="text" class="form-control"/>
+        </div>
+         
+        <button class="btn btn-dark edit-btn mt-2">Edit</button>
+        <br><br>
+</body>
+
+ </div>
+    </div>
+

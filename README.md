@@ -1,4 +1,4 @@
-﻿# Property-Listing-Review-Platform
+# Property Listing & Review Platform
 An Airbnb-style listing platform with listings, reviews and owner-only editing.
 
 ## Tech stack
@@ -12,5 +12,5 @@ Node.js, Express, MongoDB, Mongoose, EJS, Passport.js, Joi
 
 ## Run locally
 1. npm install
-2. Copy .env.example to .env and fill in the values
+2. Add your environment variables in a .env file, if the app uses them
 3. node app.js

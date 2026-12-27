@@ -1,0 +1,106 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+
+      
+    <h3>Listing : details</h3>
+    
+
+
+    <div class="card listingg-card col-6 offset-2 style="width: 18rem;">
+  <img src="<%= listing.image?.url || '/images/placeholder.svg' %>" class="card-img-top show-img" alt="listing_image" onerror="this.onerror=null;this.src='/images/placeholder.svg'">
+  <div class="card-body">
+    <p class="card-text">
+
+      <p class="card-text"> Owned BY : <i><%= listing.owner?.username || 'Unknown' %></i></p>
+        <b><%= listing.title %></b> <br>
+        <%= listing.description %> <br>
+         &#8377; <%= listing.price?.toLocaleString("en-IN") ?? "N/A" %> <br>
+        <%= listing.location %> <br>
+        <%= listing.country %> <br>
+
+    </p>
+  </div>
+</div>
+
+
+    <!-- <ul>
+        <li> listing.title %></li>
+         <li> listing.description %></li>
+          <li> &#8377;  listing.price.toLocaleString("en-IN") %></li>
+           <li> listing.location %></li>
+            <li>< listing.country %></li>
+    </ul> -->
+    
+
+      <!-- this is basically authorization step where is local user id is equal to owner id
+       then only show and delete button show  -->
+       <!-- this is for show only edit and delete button if same author is there then show 
+        otherwise hide -->
+    <% if(currUser && listing.owner && currUser._id.equals(listing.owner._id)) { %>
+    <div class="btns">
+        <a href="/listings/<%=listing._id %>/edit" class="btn btn-dark col-1 edit-btn">Edit</a>
+          <br><br>
+
+     <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" >
+        <button class="btn btn-dark col-1">Delete</button>
+    </form>
+    </div>
+  <% } %>
+  <br>
+   
+</body>
+  </div>
+
+ 
+      <div class="col-8 offset-2 mb-3">
+        <hr/>
+        <h4>Leave a review</h4>
+        <!-- this is basically to show form is same login author is there then show 
+         otherwise hide it -->
+         <!-- if same author is not there then review form will not be visible -->
+         <%  if(currUser) { %>
+        <form action="/listings/<%=listing.id%>/reviews" method="POST">
+          <div class="mb-3 mt-3">
+            <label for="Rating" class="form-label">Rating</label>
+            <input type="range" min="1" max="5" id="rating" class="form-range"  name="review[rating]"/>
+          </div>
+          <div class="mb-3 mt-3">
+            <label for="comment"  class="form-label">Comments</label>
+            <textarea name="review[comment]" 
+            cols="30" 
+            rows="5" 
+            id="comment" 
+            class="form-control"
+            required
+            ></textarea>
+          </div>
+          <button class="btn btn-outline-dark">Submit</button>
+        </form>
+        <% } %>
+        <hr/>
+
+        <!-- we are making review card format -->
+        <p><b>All Reviews</b></p>
+       <div class="row">
+          <% for(review of listing.reviews){ %>
+           <div class="card col-5 ms-3 mb-3">
+            <div class="card-body">
+              
+             <h5 class="card-title">@<%= review.author?.username || 'deleted user' %></h5>
+              <p class="card-text"><%= review.comment %></p>
+              <p class="card-text"> <%= review.rating %> stars</p>
+
+              <% if(currUser && review.author && currUser._id.equals(review.author._id)) { %>
+              <form class="mb-3" method="POST" 
+              action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE">
+                <button class="btn btn-sm btn-dark">Delete</button>
+              </form>
+              <% } %>
+            </div>
+           </div>
+       <%   } %>
+        </div>
+      </div>
+    </div>
